@@ -1,0 +1,135 @@
+@use "../utils/" as *;
+
+$link-color: oklch(56.62% 0.002 286.35);
+$link-hover-color: oklch(0% 0 0);
+$focus-visible-outline: oklch(62.8% 0.258 29.23);
+$focus-background: oklch(86.69% 0 0);
+
+html {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-family: $font-primary;
+}
+
+body {
+  height: 100%;
+  font-family: $font-primary;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.3;
+  color: $black;
+  font-feature-settings: "case" on;
+}
+
+canvas {
+  position: fixed;
+  pointer-events: none;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.site-nav {
+  @extend %padding-home;
+  padding-top: 2.4rem;
+  padding-bottom: 2.4rem;
+  margin-bottom: 6.4rem;
+  display: flex;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.site-nav__group {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 49rem;
+  gap: 5rem;
+}
+
+.site-nav__identity {
+  font-weight: 700;
+}
+
+.site-nav__credit {
+  position: fixed;
+  right: 2.4rem;
+  bottom: 2.4rem;
+}
+
+.site-nav a {
+  color: inherit;
+}
+
+.link {
+    cursor: pointer;
+    position: relative;
+    white-space: nowrap;
+}
+
+.link::before,
+.link::after {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    top: 100%;
+    left: 0;
+    pointer-events: none;
+}
+
+.link::before {
+    content: '';
+    /* show by default */
+}
+
+.link--metis::before {
+    transform-origin: 100% 50%;
+    transform: scale3d(0, 1, 1);
+    transition: transform 0.3s;
+}
+
+.link--metis:hover::before {
+    transform-origin: 0% 50%;
+    transform: scale3d(1, 1, 1);
+}
+
+@include media("<=phone") {
+  .hide-mobile {
+    display: none;
+  }
+
+  .site-nav__group {
+    gap: 2rem;
+  }
+}
+
+.image-trailer {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.image-item {
+  width: 200px;
+  height: 300px;
+  object-fit: cover;
+  position: absolute;
+  pointer-events: none;
+  border-radius: 3px;
+  transform: translate3d(-50%, -50%, 0);
+  transform-origin: center;
+  will-change: transform;
+}

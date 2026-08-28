@@ -1,0 +1,39 @@
+@use "../utils" as *;
+
+$padding: 2rem;
+$fontsize: 12px;
+$gap: 1rem;
+$column-gap: 1rem;
+$breakpoint: 53rem;
+
+.frame {
+  font-size: $fontsize;
+  padding: $padding;
+  display: grid;
+  z-index: 1000;
+  position: relative;
+  grid-row-gap: $gap;
+  text-transform: uppercase;
+  grid-column-gap: $column-gap;
+  pointer-events: none;
+  justify-items: start;
+
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "title"
+    "github";
+
+  &_title {
+    grid-area: title;
+    font-size: inherit;
+    margin: 0;
+  }
+
+  &__github {
+    grid-area: github;
+  }
+
+  a {
+    pointer-events: auto;
+  }
+}
