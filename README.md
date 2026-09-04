@@ -2,7 +2,7 @@
 
 An interactive cursor trail that renders a sequence of images with smooth GSAP animations.
 
-[Demo](https://cursor-trailer-effect.netlify.app)
+[Demo](https://004-cursor-trailer-effect.netlify.app)
 
 ### Installation
 
